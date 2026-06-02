@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 冰島自由行</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="2027 冰島自由行手機版行程">
+    <section class="phone">
+      <header class="trip-header">
+        <div class="header-grid">
+          <div>
+            <div class="trip-line">
+              <span class="city-pill" id="cityPill">冰島</span>
+              <span class="plane">✈</span>
+              <span>2027 冰島 14 日</span>
+            </div>
+            <h1 id="dayTitle">Day</h1>
+            <p id="hotelLine" class="hotel-line"></p>
+          </div>
+          <button class="weather-chip" id="weatherQuick" type="button" aria-label="查看天氣提醒">
+            <span class="weather-icon">🌨️</span>
+            <strong>冬季</strong>
+            <small>路況優先</small>
+          </button>
+        </div>
+        <div class="currency-row" aria-label="幣別切換">
+          <button class="active" type="button">ISK</button>
+          <button type="button">TWD</button>
+          <button type="button">USD</button>
+          <span>幣別</span>
+        </div>
+      </header>
+
+      <nav class="day-strip" id="dayStrip" aria-label="日期切換"></nav>
+      <div class="city-legend" id="cityLegend"></div>
+
+      <section class="content-panel active" id="panel-itinerary" aria-label="行程">
+        <article class="stay-banner" id="stayBanner"></article>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="content-panel" id="panel-expenses" aria-label="花費">
+        <div class="section-title">
+          <span>💳</span>
+          <h2>花費總覽</h2>
+        </div>
+        <div class="expense-summary" id="expenseSummary"></div>
+        <div class="expense-list" id="expenseList"></div>
+      </section>
+
+      <section class="content-panel" id="panel-weather" aria-label="天氣">
+        <div class="section-title">
+          <span>🌦️</span>
+          <h2>天氣與路況</h2>
+        </div>
+        <div class="weather-board" id="weatherBoard"></div>
+      </section>
+
+      <section class="content-panel" id="panel-reminders" aria-label="提醒">
+        <div class="section-title">
+          <span>🔔</span>
+          <h2>提醒事項</h2>
+        </div>
+        <div class="reminder-list" id="reminderList"></div>
+      </section>
+
+      <nav class="bottom-tabs" aria-label="底部分頁">
+        <button class="active" type="button" data-panel="itinerary"><span>◎</span>行程</button>
+        <button type="button" data-panel="expenses"><span>◎</span>花費</button>
+        <button type="button" data-panel="weather"><span>◎</span>天氣</button>
+        <button type="button" data-panel="reminders"><span>◎</span>提醒</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
