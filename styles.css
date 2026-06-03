@@ -543,6 +543,32 @@ h1 {
   font-size: 17px;
 }
 
+.expense-card p {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: #686b72;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.expense-card.full-row {
+  grid-template-columns: 1fr;
+}
+
+.notion-warning {
+  border-color: #f1c36f;
+  background: #fff8e8;
+}
+
+.notion-snapshot {
+  border-color: #dbe8e3;
+}
+
+.notion-snapshot > strong {
+  color: #16876a;
+  white-space: nowrap;
+}
+
 .bar {
   grid-column: 1 / -1;
   height: 7px;
@@ -569,6 +595,39 @@ h1 {
   margin: 0;
   color: #656971;
   line-height: 1.6;
+}
+
+.packing-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.packing-group {
+  padding: 10px 12px;
+  background: #f8faf8;
+  border: 1px solid #e1eae6;
+  border-radius: 12px;
+}
+
+.packing-group summary {
+  color: #21745e;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.packing-group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.packing-group li {
+  color: #626770;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .panel-note {

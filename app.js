@@ -50,6 +50,61 @@ const extraReminders = [
   },
 ];
 
+const notionExpenseSnapshot = [
+  {
+    label: "Notion 門票支出",
+    amount: "NT$14,154",
+    note: "Notion 頁面顯示門票支出總和為 NT$14,154；目前 app 原資料仍以藍冰洞每人估算 NT$9,500、6 人共 NT$57,000 呈現，建議後續改成逐項門票明細。",
+  },
+  {
+    label: "Notion 其他旅行支出",
+    amount: "NT$110,000",
+    note: "Notion 另有「其他旅行支出」資料庫，欄位含數量、分類、金額、付款方式、訂購網址、備註與證明文件。",
+  },
+  {
+    label: "Notion 個人支出估算",
+    amount: "NT$98,542",
+    note: "Notion 頁面個人旅行支出估算總和為 NT$98,542；目前 app 原資料為 NT$93,001，兩者差額 NT$5,541，應以 Notion 最新結算資料校正。",
+  },
+  {
+    label: "Notion 機票表總和",
+    amount: "NT$36,276",
+    note: "Notion 頁面機票資料庫畫面顯示總和 NT$36,276；目前 app 依 3 張 Emirates ticket 建檔為 NT$111,264。可能是 Notion 視圖或篩選只顯示單人項目，需再確認。",
+  },
+];
+
+const packingGroups = [
+  {
+    title: "衣服類",
+    items: ["襯衫", "T-Shirts", "長褲", "雪衣 / 雪褲", "雪鞋", "鞋釘爪", "內衣褲", "睡衣", "皮帶", "襪子", "拖鞋", "防寒帽", "圍巾"],
+  },
+  {
+    title: "生活用具",
+    items: ["牙刷 / 牙膏", "毛巾", "防曬乳", "沐浴乳", "洗髮精", "保養品", "太陽眼鏡", "隱形眼鏡", "隱形眼鏡藥水", "雨傘", "保溫壺", "個人常備藥品", "耳塞", "眼罩", "濕紙巾"],
+  },
+  {
+    title: "旅行相關",
+    items: ["護照", "簽證 VISA", "機票", "住宿", "網路卡", "預定門票", "預定租車", "外幣", "國際駕照", "旅遊保險", "家用鑰匙"],
+  },
+  {
+    title: "3C 設備",
+    items: ["相機", "鏡頭", "相機電池", "GoPro", "空拍機", "自拍棒", "腳架", "記憶卡", "行動電源", "充電線", "電源轉換器", "平板電腦", "筆記型電腦"],
+  },
+];
+
+const videoPlanCards = [
+  {
+    label: "Notion 區塊",
+    title: "影片拍攝規劃",
+    note: "Notion 有「影片拍攝規劃」資料庫，目前 app 原本沒有呈現。建議每天至少記錄：開場空景、交通移動、主景點廣角、人物反應、餐食、住宿、結尾一句話。",
+  },
+  {
+    label: "拍攝提醒",
+    title: "冰島冬季素材不要只拍風景",
+    note: "補拍路況、風聲、穿裝備、車窗結霜、超市採買、煮飯、等天氣、取消景點等片段，這些比單純景點更能呈現旅程節奏。",
+  },
+];
+
 const cityColorMap = new Map();
 
 function qs(id) {
@@ -272,6 +327,22 @@ function renderExpenses() {
   `;
   const max = Math.max(...expenses.categories.map((item) => item.amount));
   qs("expenseList").innerHTML = [
+    `<article class="expense-card full-row notion-warning">
+      <div>
+        <small>Notion 比對結果</small>
+        <strong>Notion 最新個人估算為 NT$98,542，目前 app 原資料為 ${expenses.personalTotalDisplay}</strong>
+        <p>已先把 Notion 上看到的支出快照補進此頁，後續若能讀到各資料庫每一列，可再改成逐項明細。</p>
+      </div>
+    </article>`,
+    ...notionExpenseSnapshot.map((item) => `
+      <article class="expense-card notion-snapshot">
+        <div>
+          <small>${escapeHtml(item.label)}</small>
+          <strong>${escapeHtml(item.note)}</strong>
+        </div>
+        <strong>${escapeHtml(item.amount)}</strong>
+      </article>
+    `),
     ...expenses.categories.map((item) => `
       <article class="expense-card">
         <div>
@@ -342,6 +413,13 @@ function renderReminders() {
       note: `${flight["搭乘日期顯示"]} ${flight["起飛時間顯示"]} 起飛，${flight["抵達日期顯示"]} ${flight["降落時間顯示"]} 抵達。航廈：${flight["出發航廈"] || "未填"} → ${flight["抵達航廈"] || "未填"}。行李：${flight["行李重量"] || "未填"}。`,
     })),
     ...extraReminders,
+    {
+      label: "Notion 補齊",
+      title: "備忘物品 List 已加入下方分組",
+      note: "這份清單來自 Notion 頁面。出發前建議每個品項逐一確認，尤其是鞋釘爪、國際駕照、旅遊保險、行動電源、電源轉換器與相機電池。",
+      checklist: packingGroups,
+    },
+    ...videoPlanCards,
     ...noteCards,
   ].filter(Boolean);
   qs("reminderList").innerHTML = cards.map((card) => `
@@ -349,6 +427,16 @@ function renderReminders() {
       <small>${escapeHtml(card.label)}</small>
       <h3>${escapeHtml(card.title)}</h3>
       <p>${escapeHtml(card.note)}</p>
+      ${card.checklist ? `
+        <div class="packing-grid">
+          ${card.checklist.map((group) => `
+            <details class="packing-group" open>
+              <summary>${escapeHtml(group.title)}</summary>
+              <ul>${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+            </details>
+          `).join("")}
+        </div>
+      ` : ""}
     </article>
   `).join("");
 }
